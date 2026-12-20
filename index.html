@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8" />
-<meta name="viewport" content="width=1280" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="dark" />
 <title>Ahmed Yasser — Flutter Developer</title>
 <meta name="description" content="Ahmed Yasser — Flutter Developer from Egypt, working remote worldwide. 6 published apps across delivery, e-commerce and education." />
@@ -40,20 +40,24 @@
     --line-soft:rgba(245,247,250,.08);
     --accent:#2e7cf6; /* electric blue, same as the portrait light */
     --blue:#2e7cf6;
-    --pad:clamp(20px,5vw,72px);
+    --u:1vw;
+    --vh:1vh;
+    --pad:clamp(20px,calc(5 * var(--u)),72px);
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth;background:var(--bg);-webkit-text-size-adjust:100%;text-size-adjust:100%}
   body{
-    min-width:1280px;
     background:var(--bg);
     color:var(--ink);
     font-family:"Archivo",system-ui,sans-serif;
     font-weight:300;
     -webkit-font-smoothing:antialiased;
-    overflow-x:hidden;
+    overflow-x:clip;
     padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
   }
+  #page{width:100%}
+  #page.is-scaled{width:1280px;--u:12.8px;--vh:8px}
+  #page.is-scaled .hero{min-height:780px}
   ::selection{background:var(--accent);color:#fff}
   a{color:inherit;text-decoration:none}
   img{display:block;max-width:100%}
@@ -66,7 +70,7 @@
 
   /* ---------- NAV ---------- */
   nav{
-    position:fixed;inset:0 0 auto 0;z-index:50;
+    position:sticky;top:0;z-index:50;margin-bottom:-64px;
     display:flex;align-items:center;justify-content:space-between;gap:24px;
     padding:0 var(--pad);height:64px;
     background:var(--bg);
@@ -74,7 +78,7 @@
   }
   .wordmark{font-size:13px;font-weight:500;letter-spacing:.34em;text-transform:uppercase;white-space:nowrap}
   .wordmark span{color:var(--accent)}
-  .nav-links{display:flex;align-items:center;gap:clamp(18px,3.5vw,44px)}
+  .nav-links{display:flex;align-items:center;gap:clamp(18px,calc(3.5 * var(--u)),44px)}
   .nav-links a.link{
     font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.22em;text-transform:uppercase;
     color:var(--grey);padding:12px 0;transition:color .25s;
@@ -94,8 +98,8 @@
     position:relative;
     /* Slightly under a full viewport so the meta strip is never half-clipped
        by shell chrome; the next section just peeks in below it. */
-    min-height:min(calc(100vh - 52px), 860px);
-    min-height:min(calc(100svh - 52px), 860px);
+    min-height:calc(100vh - 52px);
+    min-height:calc(100svh - 52px);
     display:flex;flex-direction:column;justify-content:flex-end;
     overflow:hidden;
     background:var(--bg);
@@ -104,12 +108,12 @@
      the portrait itself; the page background stays flat #02040c. */
   .hero-name{
     position:absolute;z-index:1;
-    top:clamp(80px,10vh,112px);left:3vw;right:0;
+    top:clamp(80px,calc(10 * var(--vh)),112px);left:calc(3 * var(--u));right:0;
     font-weight:100;text-transform:uppercase;line-height:.92;letter-spacing:.005em;
     /* Huge, behind the portrait like the reference reel: he stands
        in front of the end of the word — A-H-M-E read on the left,
        and the top of the D peeks out behind his hair. */
-    font-size:clamp(80px,21.5vw,440px);
+    font-size:clamp(80px,calc(21.5 * var(--u)),440px);
     white-space:nowrap;pointer-events:none;
   }
   /* The portrait's edges fade via mask, which would let the D show
@@ -125,10 +129,10 @@
      registered with the letters at any width. */
   .hero::before{
     content:"";position:absolute;z-index:2;top:0;bottom:0;right:0;
-    left:calc(3vw + 2.7 * clamp(80px,21.5vw,440px));
-    background:linear-gradient(to right,rgba(2,4,12,0),var(--bg) calc(.31 * clamp(80px,21.5vw,440px)));
-    -webkit-mask-image:linear-gradient(to bottom,transparent 0,transparent calc(clamp(80px,10vh,112px) + .18 * clamp(80px,21.5vw,440px)),#000 calc(clamp(80px,10vh,112px) + .32 * clamp(80px,21.5vw,440px)));
-    mask-image:linear-gradient(to bottom,transparent 0,transparent calc(clamp(80px,10vh,112px) + .18 * clamp(80px,21.5vw,440px)),#000 calc(clamp(80px,10vh,112px) + .32 * clamp(80px,21.5vw,440px)));
+    left:calc(3 * var(--u) + 2.7 * clamp(80px,calc(21.5 * var(--u)),440px));
+    background:linear-gradient(to right,rgba(2,4,12,0),var(--bg) calc(.31 * clamp(80px,calc(21.5 * var(--u)),440px)));
+    -webkit-mask-image:linear-gradient(to bottom,transparent 0,transparent calc(clamp(80px,calc(10 * var(--vh)),112px) + .18 * clamp(80px,calc(21.5 * var(--u)),440px)),#000 calc(clamp(80px,calc(10 * var(--vh)),112px) + .32 * clamp(80px,calc(21.5 * var(--u)),440px)));
+    mask-image:linear-gradient(to bottom,transparent 0,transparent calc(clamp(80px,calc(10 * var(--vh)),112px) + .18 * clamp(80px,calc(21.5 * var(--u)),440px)),#000 calc(clamp(80px,calc(10 * var(--vh)),112px) + .32 * clamp(80px,calc(21.5 * var(--u)),440px)));
     pointer-events:none;
   }
   .hero-portrait{
@@ -146,8 +150,8 @@
        clear until just above the hairline, so the D's top curve
        reads behind his hair, never drawn over it. Face and glow
        core stay untouched. */
-    top:-1%;right:1.5vw;
-    width:min(44vw,800px);height:104%;
+    top:-1%;right:calc(1.5 * var(--u));
+    width:min(calc(44 * var(--u)),800px);height:104%;
     -webkit-mask-image:
       linear-gradient(to right,transparent 0,#000 44%,#000 70%,transparent 92%),
       linear-gradient(to bottom,transparent 0,transparent 15%,#000 21%,#000 74%,transparent 94%);
@@ -170,7 +174,7 @@
   }
   .hero-kicker{margin-bottom:16px}
   .hero h1{
-    font-size:clamp(32px,3.6vw,50px);font-weight:400;line-height:1.08;letter-spacing:-.01em;
+    font-size:clamp(32px,calc(3.6 * var(--u)),50px);font-weight:400;line-height:1.08;letter-spacing:-.01em;
   }
   .hero h1 span{display:block}
   .hero h1 em{font-style:normal;color:var(--grey)}
@@ -196,7 +200,7 @@
   .text-link:hover{border-color:var(--accent);color:#fff}
   .meta-strip{
     position:relative;z-index:3;
-    margin-top:clamp(26px,4vh,44px);
+    margin-top:clamp(26px,calc(4 * var(--vh)),44px);
     border-top:1px solid var(--line);
     padding:16px var(--pad) 18px;
     display:grid;grid-template-columns:repeat(3,1fr);gap:24px;
@@ -210,24 +214,25 @@
   .meta-strip .value small{display:block;color:var(--grey);font-size:13px;margin-top:2px;font-weight:300}
 
   /* ---------- SECTIONS ---------- */
-  section{padding:clamp(84px,12vh,140px) var(--pad) 0;background:var(--bg)}
+  section{padding:clamp(84px,calc(12 * var(--vh)),140px) var(--pad) 0;background:var(--bg)}
   footer{background:var(--bg)}
   .sec-head{
     display:flex;align-items:baseline;justify-content:space-between;gap:24px;flex-wrap:wrap;
-    border-top:1px solid var(--line);padding-top:22px;margin-bottom:clamp(36px,6vh,64px);
+    border-top:1px solid var(--line);padding-top:22px;margin-bottom:clamp(36px,calc(6 * var(--vh)),64px);
   }
   .sec-title{
-    font-size:clamp(44px,7.5vw,110px);font-weight:100;text-transform:uppercase;line-height:1;letter-spacing:.02em;
+    font-size:clamp(44px,calc(7.5 * var(--u)),110px);font-weight:100;text-transform:uppercase;line-height:1;letter-spacing:.02em;
   }
   .sec-note{color:var(--grey);font-size:15px;line-height:1.6;max-width:38ch}
 
   /* published apps — real store screenshots, squared hairline frames */
   .app-grid{
     display:grid;grid-template-columns:1fr 1fr;
-    gap:clamp(40px,6vh,64px) clamp(24px,3.5vw,48px);
+    gap:clamp(40px,calc(6 * var(--vh)),64px) clamp(24px,calc(3.5 * var(--u)),48px);
   }
-  .app{border-top:1px solid var(--line);padding-top:22px}
-  .app-media{border:1px solid var(--line-soft);overflow:hidden;background:var(--bg)}
+  .app{border-top:1px solid var(--line);padding-top:22px;cursor:pointer}
+  .app-media{border:1px solid var(--line-soft);overflow:hidden;background:var(--bg);transition:border-color .35s ease}
+  .app:hover .app-media{border-color:rgba(46,124,246,.45)}
   .app-media img{
     width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 26%;
     transition:transform .6s ease;
@@ -237,7 +242,7 @@
   .app-icon{width:46px;height:46px;object-fit:cover;border:1px solid var(--line-soft);flex:none}
   .app-num{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--grey-2);letter-spacing:.15em;transition:color .3s}
   .app:hover .app-num{color:var(--accent)}
-  .app-name{font-size:clamp(26px,3vw,40px);font-weight:200;text-transform:uppercase;letter-spacing:.02em;line-height:1.05}
+  .app-name{font-size:clamp(26px,calc(3 * var(--u)),40px);font-weight:200;text-transform:uppercase;letter-spacing:.02em;line-height:1.05}
   .app-meta{margin-top:14px}
   .store-links{display:flex;gap:28px;flex-wrap:wrap;margin-top:8px}
   .store-links a{
@@ -247,15 +252,15 @@
   .store-links a:hover{border-color:var(--accent);color:#fff}
 
   /* wassaly feature */
-  .feature{margin-top:clamp(56px,9vh,96px)}
+  .feature{margin-top:clamp(56px,calc(9 * var(--vh)),96px)}
   .feature-media{position:relative;overflow:hidden}
   .feature-media img{width:100%;aspect-ratio:21/9;object-fit:cover;object-position:center 42%}
   .feature-grid{
-    display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(28px,5vw,80px);
+    display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(28px,calc(5 * var(--u)),80px);
     padding-top:34px;align-items:start;
   }
   .feature h3{
-    font-size:clamp(40px,6vw,84px);font-weight:100;text-transform:uppercase;line-height:1;letter-spacing:.02em;margin-top:16px;
+    font-size:clamp(40px,calc(6 * var(--u)),84px);font-weight:100;text-transform:uppercase;line-height:1;letter-spacing:.02em;margin-top:16px;
   }
   .feature h3 .ar{
     font-family:"IBM Plex Sans Arabic",sans-serif;font-weight:300;text-transform:none;letter-spacing:0;
@@ -273,7 +278,7 @@
     padding:28px 4px;border-top:1px solid var(--line);align-items:baseline;
   }
   .skill-row:last-child{border-bottom:1px solid var(--line)}
-  .skill-row .items{font-size:clamp(17px,2vw,23px);font-weight:200;line-height:1.55}
+  .skill-row .items{font-size:clamp(17px,calc(2 * var(--u)),23px);font-weight:200;line-height:1.55}
   .skill-row .items span{color:var(--grey-2)}
   .skill-row .items b{font-weight:300;color:var(--ink)}
 
@@ -284,7 +289,7 @@
   }
   .xp-row:last-child{border-bottom:1px solid var(--line)}
   .xp-row .when{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.14em;color:var(--grey);text-transform:uppercase;line-height:1.7}
-  .xp-row .where{font-size:clamp(24px,3.2vw,40px);font-weight:200;text-transform:uppercase;letter-spacing:.02em;line-height:1.1}
+  .xp-row .where{font-size:clamp(24px,calc(3.2 * var(--u)),40px);font-weight:200;text-transform:uppercase;letter-spacing:.02em;line-height:1.1}
   .xp-row .what{color:var(--grey);font-size:15px;line-height:1.65}
   .xp-row .what strong{color:var(--ink);font-weight:400}
   .now{color:var(--accent)}
@@ -292,7 +297,7 @@
   /* contact */
   .contact{padding-bottom:0}
   .contact-big{
-    font-size:clamp(58px,12.5vw,196px);font-weight:100;text-transform:uppercase;line-height:.95;letter-spacing:.01em;
+    font-size:clamp(58px,calc(12.5 * var(--u)),196px);font-weight:100;text-transform:uppercase;line-height:.95;letter-spacing:.01em;
   }
   .contact-big .outline{color:transparent;-webkit-text-stroke:1px var(--grey-2)}
   .contact p{color:var(--grey);font-size:16px;line-height:1.7;max-width:54ch;margin-top:28px}
@@ -318,21 +323,78 @@
     word-break:break-all;transition:color .25s;
   }
   .contact-links a:hover .cl-value{color:var(--accent)}
-  footer .meta-strip{margin-top:clamp(64px,10vh,110px)}
+  footer .meta-strip{margin-top:clamp(64px,calc(10 * var(--vh)),110px)}
 
   /* reveal — content is visible by default; motion only enhances */
   .reveal.in{animation:rise .7s ease both}
   @keyframes rise{from{opacity:.25;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+  /* ---------- STORE MODAL ---------- */
+  .store-modal{
+    position:fixed;inset:0;z-index:200;
+    display:flex;align-items:center;justify-content:center;padding:20px;
+    background:rgba(2,4,12,.78);
+    -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+    opacity:0;visibility:hidden;pointer-events:none;
+    transition:opacity .28s ease,visibility .28s ease;
+  }
+  .store-modal.open{opacity:1;visibility:visible;pointer-events:auto}
+  .store-dialog{
+    width:100%;max-width:440px;
+    background:#060a16;
+    border:1px solid var(--line);
+    box-shadow:0 28px 80px rgba(0,0,0,.72),0 0 0 1px rgba(46,124,246,.14);
+    padding:26px;position:relative;
+    opacity:0;transform:translateY(22px) scale(.96);
+    transition:transform .38s cubic-bezier(.16,1,.3,1),opacity .3s ease;
+  }
+  .store-modal.open .store-dialog{opacity:1;transform:translateY(0) scale(1)}
+  .store-top{display:flex;align-items:center;gap:14px;padding-right:38px}
+  .store-icon{width:50px;height:50px;object-fit:cover;border:1px solid var(--line);flex:none}
+  .store-title{font-size:24px;font-weight:200;text-transform:uppercase;letter-spacing:.03em;line-height:1.1}
+  .store-sub{margin-top:6px;font-size:10px;letter-spacing:.18em}
+  .store-close{
+    position:absolute;top:18px;right:18px;
+    width:34px;height:34px;background:none;border:1px solid var(--line-soft);
+    color:var(--grey);font-size:20px;line-height:1;cursor:pointer;
+    display:inline-flex;align-items:center;justify-content:center;
+    transition:border-color .22s,color .22s,transform .22s;
+  }
+  .store-close:hover{border-color:var(--blue);color:var(--ink);transform:rotate(90deg)}
+  .store-divider{height:1px;background:var(--line-soft);margin:22px 0 18px}
+  .store-actions{display:flex;flex-direction:column;gap:12px}
+  .store-btn{
+    display:flex;align-items:center;gap:14px;
+    padding:15px 18px;
+    background:rgba(245,247,250,.03);
+    border:1px solid var(--line);
+    color:var(--ink);
+    opacity:0;transform:translateY(12px);
+    transition:transform .36s cubic-bezier(.16,1,.3,1),opacity .3s ease,border-color .22s ease,background .22s ease;
+  }
+  .store-modal.open .store-btn{opacity:1;transform:translateY(0)}
+  .store-modal.open .store-btn:nth-child(1){transition-delay:70ms}
+  .store-modal.open .store-btn:nth-child(2){transition-delay:140ms}
+  .store-btn:hover{border-color:var(--blue);background:rgba(46,124,246,.12)}
+  .store-btn svg{width:22px;height:22px;flex:none;fill:currentColor}
+  .store-btn-text{display:flex;flex-direction:column;gap:3px}
+  .store-btn-kicker{font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--grey)}
+  .store-btn-name{font-size:16px;font-weight:400;letter-spacing:.02em}
+  .store-btn-arrow{margin-left:auto;font-family:"IBM Plex Mono",monospace;font-size:15px;color:var(--grey);transition:transform .22s ease,color .22s ease}
+  .store-btn:hover .store-btn-arrow{color:var(--blue);transform:translate(3px,-3px)}
+
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto}
     .reveal.in{animation:none}
     .status i{animation:none}
     .app-media img{transition:none}
     .app:hover .app-media img{transform:none}
+    .store-modal,.store-dialog,.store-btn,.store-close,.store-btn-arrow{transition:none}
   }
 </style>
 </head>
 <body>
+<div id="page">
 
 <nav>
   <a class="wordmark" href="#top">Ahmed&nbsp;Yasser<span>.</span></a>
@@ -588,8 +650,42 @@
     <div><span class="label">Based</span><span class="value">Egypt · Remote Worldwide</span></div>
   </div>
 </footer>
+</div>
+
+<div class="store-modal" id="storeModal" role="dialog" aria-modal="true" aria-labelledby="storeModalTitle" aria-hidden="true">
+  <div class="store-dialog">
+    <button class="store-close" id="storeModalClose" type="button" aria-label="Close">&times;</button>
+    <div class="store-top">
+      <img class="store-icon" id="storeModalIcon" src="" alt="" />
+      <div>
+        <h3 class="store-title" id="storeModalTitle"></h3>
+        <p class="label store-sub" id="storeModalMeta"></p>
+      </div>
+    </div>
+    <div class="store-divider"></div>
+    <div class="store-actions" id="storeModalActions"></div>
+  </div>
+</div>
 
 <script>
+  // Scale desktop layout proportionally to fit any viewport narrower than 1280px.
+  (function () {
+    var page = document.getElementById('page');
+    var BASE = 1280;
+    function fit() {
+      var w = document.documentElement.clientWidth;
+      if (w < BASE) {
+        page.classList.add('is-scaled');
+        page.style.zoom = (w / BASE).toFixed(5);
+      } else {
+        page.classList.remove('is-scaled');
+        page.style.zoom = '';
+      }
+    }
+    fit();
+    window.addEventListener('resize', fit);
+  })();
+
   // Scroll reveal — restrained, once.
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {
@@ -617,6 +713,86 @@
       document.body.removeChild(ta);
     }
   });
+
+  // Animated store links modal when clicking any published app card.
+  (function () {
+    var modal = document.getElementById('storeModal');
+    var closeBtn = document.getElementById('storeModalClose');
+    var iconEl = document.getElementById('storeModalIcon');
+    var titleEl = document.getElementById('storeModalTitle');
+    var metaEl = document.getElementById('storeModalMeta');
+    var actionsEl = document.getElementById('storeModalActions');
+
+    var PLAY_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.609 1.814 13.792 12 3.61 22.186a1.75 1.75 0 0 1-.61-1.335V3.15c0-.517.224-.995.609-1.336zm11.24 11.24 2.752 2.752-11.2 6.374 8.448-9.126zm3.78-3.78 2.416 1.375c.86.49.86 1.712 0 2.202l-2.416 1.375-2.99-2.99 2.99-2.962zM6.401 1.82l11.2 6.374-2.752 2.752L6.4 1.82z"/></svg>';
+    var APPLE_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.96 6.33c.64-.78 1.08-1.86.96-2.94-.93.04-2.06.62-2.72 1.4-.58.68-1.1 1.79-.96 2.84 1.04.08 2.08-.52 2.72-1.3z"/></svg>';
+
+    function openCard(card) {
+      var links = card.querySelectorAll('.store-links a');
+      if (!links.length) return;
+      var icon = card.querySelector('.app-icon');
+      var name = card.querySelector('.app-name');
+      var meta = card.querySelector('.app-meta');
+
+      iconEl.src = icon ? icon.getAttribute('src') : '';
+      iconEl.alt = icon ? icon.getAttribute('alt') : '';
+      titleEl.textContent = name ? name.textContent.trim() : '';
+      metaEl.textContent = meta ? meta.textContent.trim() : '';
+
+      actionsEl.innerHTML = '';
+      links.forEach(function (a) {
+        var href = a.getAttribute('href');
+        if (!href) return;
+        var label = a.textContent.replace('↗', '').trim();
+        var isApple = /apple|app store/i.test(href + ' ' + label);
+        var link = document.createElement('a');
+        link.className = 'store-btn';
+        link.href = href;
+        link.target = '_blank';
+        link.rel = 'noopener';
+        link.innerHTML = (isApple ? APPLE_SVG : PLAY_SVG) +
+          '<span class="store-btn-text">' +
+            '<span class="store-btn-kicker">' + (isApple ? 'Download on the' : 'Get it on') + '</span>' +
+            '<span class="store-btn-name">' + label + '</span>' +
+          '</span>' +
+          '<span class="store-btn-arrow" aria-hidden="true">↗</span>';
+        actionsEl.appendChild(link);
+      });
+
+      void modal.offsetWidth;
+      requestAnimationFrame(function () {
+        modal.classList.add('open');
+        modal.setAttribute('aria-hidden', 'false');
+      });
+    }
+
+    function closeModal() {
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+    }
+
+    document.querySelectorAll('.app').forEach(function (card) {
+      card.setAttribute('tabindex', '0');
+      card.addEventListener('click', function (e) {
+        if (e.target.closest('a')) return;
+        openCard(card);
+      });
+      card.addEventListener('keydown', function (e) {
+        if (e.target !== card) return;
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          openCard(card);
+        }
+      });
+    });
+
+    closeBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', function (e) {
+      if (e.target === modal) closeModal();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+    });
+  })();
 </script>
 </body>
 </html>
