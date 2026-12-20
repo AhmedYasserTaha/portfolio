@@ -1,0 +1,9 @@
+﻿{
+    "agent":  "fast-deepseek",
+    "task":  "Debug why WhatsApp link preview for https://ahmedyassertaha.github.io/portfolio/ does not show the preview image (or OG title/description; WhatsApp only shows the domain and URL). 1) Inspect d:\\portfolio (index.html, build config, public/assets preview image file size, dimensions, format, and git/deploy setup). 2) Fetch https://ahmedyassertaha.github.io/portfolio/ and the live og:image URL using PowerShell Invoke-WebRequest to verify what is currently deployed (status codes, raw HTML head tags, image Content-Type and byte size). 3) Identify the exact root cause(s) (e.g. broken/relative og:image URL, 404, WhatsApp 300KB image size limit, unsupported format, meta tags too deep/malformed, SPA/unbuilt deploy, etc.). 4) Apply the clean minimal fix in d:\\portfolio (no unrequested extras, no hardcoded/fabricated API data or fallbacks) so WhatsApp and social platforms reliably display the preview image, title, and description. If the image exceeds WhatsApp\u0027s 300KB limit, create/optimize a WhatsApp-friendly JPG/PNG preview image (\u003c250KB, e.g. 1200x630) and point og:image and twitter:image to its exact absolute HTTPS URL on https://ahmedyassertaha.github.io/portfolio/. 5) Run the project build (if applicable) to verify output HTML and assets. Do NOT git commit or git push yet; report exact root causes, files changed, build verification, and whether git push/deploy is required.",
+    "status":  "Running",
+    "errorType":  null,
+    "exitCode":  null,
+    "started":  "2026-12-20T17:47:04.9383161+02:00",
+    "duration":  "0s"
+}

@@ -1,0 +1,9 @@
+﻿{
+    "agent":  "fast-mimo",
+    "task":  "Finish and review the WhatsApp link preview fix in d:\\portfolio (no unrequested extras, no fabricated/fallback data). All 6 fonts and 14 images are already extracted to assets/. Do ONLY these 3 quick steps: 1) Delete leftover temp files if present: analyze.py, git_index.html, process.py, temp_check.py, verify.py. 2) Read lines 1-35 of index.html and edit ONLY the top of \u003chead\u003e so \u003cmeta charset=\u0027utf-8\u0027 /\u003e is the VERY FIRST tag right after \u003chead\u003e (byte index \u003c 100), followed immediately by viewport, color-scheme, \u003ctitle\u003e, description, and all existing og:* and twitter:* meta tags pointing to https://ahmedyassertaha.github.io/portfolio/preview.jpg (keep \u003cstyle\u003e inside \u003chead\u003e and keep \u003clink rel=\u0027icon\u0027 href=\u0027data:,\u0027 /\u003e). 3) Run a single python verification one-liner checking: index.html size \u003c 60KB, \u003c/head\u003e index \u003c 25KB, charset index \u003c 100, zero \u0027base64,\u0027 in index.html, all referenced assets/fonts/* and assets/images/* exist on disk with valid WOFF2/WEBP headers, preview.jpg is valid RGB JPEG \u003c300KB, and git status --short has no temp files. Do NOT git commit or git push. Report concise review \u0026 verification metrics.",
+    "status":  "Running",
+    "errorType":  null,
+    "exitCode":  null,
+    "started":  "2026-12-20T18:49:07.4410442+02:00",
+    "duration":  "0s"
+}
